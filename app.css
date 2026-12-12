@@ -1,0 +1,559 @@
+/* ==========================================================================
+   Vanshi Claw Machine — Deep Blue Scratch-Off & Ironwood Special Card Styles
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  font-family: "Merriweather", Georgia, "Times New Roman", serif;
+  color: #eef4ff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #072182;
+  background-image:
+    radial-gradient(circle at 50% 34%, rgba(47, 118, 255, 0.56) 0%, rgba(16, 62, 198, 0.72) 42%, rgba(5, 22, 92, 0.98) 100%),
+    linear-gradient(160deg, #1042d4 0%, #092896 52%, #04165c 100%);
+  background-attachment: fixed;
+}
+
+body.card-page {
+  overflow: hidden;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* ---------- Card Stage ---------- */
+
+.stage {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: max(18px, env(safe-area-inset-top)) 18px max(18px, env(safe-area-inset-bottom));
+  position: relative;
+}
+
+/* Soft ambient halo behind card so Ironwood frame pops cleanly off the deep blue */
+.stage::before {
+  content: "";
+  position: fixed;
+  width: min(92vw, 520px);
+  height: min(92vw, 520px);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -53%);
+  background: radial-gradient(circle, rgba(92, 158, 255, 0.28) 0%, rgba(36, 98, 255, 0.08) 55%, transparent 74%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.card-wrap {
+  position: relative;
+  z-index: 1;
+  aspect-ratio: 5 / 7;
+  width: min(88vw, 372px, calc((100dvh - 88px) * 5 / 7));
+  container-type: inline-size;
+  border-radius: 4.4cqw;
+  overflow: hidden;
+  background-color: #072182;
+  box-shadow:
+    0 28px 68px rgba(2, 10, 44, 0.68),
+    0 8px 22px rgba(3, 14, 62, 0.48),
+    0 0 0 1.5px rgba(154, 198, 255, 0.28);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.55s ease;
+  transform: translateZ(0);
+}
+
+.card-wrap.is-revealed {
+  animation: card-settle 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  box-shadow:
+    0 30px 76px rgba(2, 9, 38, 0.76),
+    0 0 42px rgba(84, 150, 255, 0.22),
+    0 0 0 1.5px rgba(176, 212, 255, 0.32);
+}
+
+@keyframes card-settle {
+  0%   { transform: scale(0.99); }
+  45%  { transform: scale(1.016); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- Ironwood Special Card Anatomy ---------- */
+
+.ironwood-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  overflow: hidden;
+  background: transparent;
+  color: #1f2933;
+}
+
+.card-wrap.is-revealed {
+  background-color: #141920;
+}
+
+.card-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  display: block;
+  pointer-events: none;
+}
+
+.card-frame-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Top Banner Title */
+.card-title-box {
+  position: absolute;
+  z-index: 3;
+  top: 4.1%;
+  height: 6.55%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 2.4cqw;
+  pointer-events: none;
+}
+
+.ironwood-card[data-faction="ironclad"] .card-title-box {
+  left: 9.2%;
+  right: 22.8%;
+}
+
+.ironwood-card[data-faction="woodwalker"] .card-title-box {
+  left: 22.8%;
+  right: 9.2%;
+}
+
+.card-title-text {
+  margin: 0;
+  width: 100%;
+  text-align: center;
+  font-family: "Merriweather", Georgia, serif;
+  font-weight: 700;
+  font-size: 4.2cqw;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ironwood-card[data-faction="ironclad"] .card-title-text {
+  color: #1c2c38;
+  text-shadow: 0 0.5px 0 rgba(255, 255, 255, 0.55);
+}
+
+.ironwood-card[data-faction="woodwalker"] .card-title-text {
+  color: #26180f;
+  text-shadow: 0 0.5px 0 rgba(255, 246, 232, 0.5);
+}
+
+/* Combat Values Column (Exact position over top combat pennant) */
+.card-stats-col {
+  position: absolute;
+  z-index: 3;
+  top: 4.9%;
+  height: 24.4%;
+  width: 16.5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.ironwood-card[data-faction="ironclad"] .card-stats-col {
+  right: 4.7%;
+}
+
+.ironwood-card[data-faction="woodwalker"] .card-stats-col {
+  left: 4.7%;
+}
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 30%;
+  padding: 0 1.3cqw;
+}
+
+/* Ironclad: Icon Left, Value Right */
+.ironwood-card[data-faction="ironclad"] .stat-row {
+  flex-direction: row;
+}
+
+/* Woodwalker: Value Left, Icon Right */
+.ironwood-card[data-faction="woodwalker"] .stat-row {
+  flex-direction: row-reverse;
+}
+
+.stat-icon {
+  width: 5.5cqw;
+  height: 5.5cqw;
+  flex-shrink: 0;
+  display: block;
+}
+
+.ironwood-card[data-faction="ironclad"] .stat-icon {
+  color: #edf1f4;
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.6));
+}
+
+.ironwood-card[data-faction="woodwalker"] .stat-icon {
+  color: #f3e9db;
+  filter: drop-shadow(0 1px 1px rgba(24, 12, 6, 0.65));
+}
+
+.stat-val {
+  font-family: "Merriweather", Georgia, serif;
+  font-weight: 700;
+  font-size: 5.4cqw;
+  line-height: 1;
+  min-width: 4.2cqw;
+  text-align: center;
+}
+
+.ironwood-card[data-faction="ironclad"] .stat-val {
+  color: #f0f3f5;
+  text-shadow: 0 1px 1.5px rgba(0, 0, 0, 0.72);
+}
+
+.ironwood-card[data-faction="woodwalker"] .stat-val {
+  color: #f4ebdd;
+  text-shadow: 0 1px 1.5px rgba(28, 14, 6, 0.75);
+}
+
+/* Lower Effect Box */
+.card-effects-box {
+  position: absolute;
+  z-index: 3;
+  left: 8.6%;
+  right: 11.4%;
+  top: 76.2%;
+  bottom: 2.8%;
+  padding-top: 3.4cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 2.4cqw;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.effect-theme-slot {
+  display: flex;
+  align-items: center;
+  gap: 1.8cqw;
+  padding: 1.45cqw 2.4cqw;
+  border-radius: 1.2cqw;
+  font-size: 3.1cqw;
+  line-height: 1.2;
+}
+
+.ironwood-card[data-faction="ironclad"] .effect-theme-slot {
+  background: rgba(247, 250, 249, 0.86);
+  border: 0.35cqw solid #4d5965;
+  color: #192632;
+}
+
+.ironwood-card[data-faction="woodwalker"] .effect-theme-slot {
+  background: rgba(250, 241, 228, 0.84);
+  border: 0.35cqw solid #6b4e38;
+  color: #2b1a0e;
+}
+
+.theme-label {
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.theme-value {
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.theme-blank {
+  flex: 1;
+  height: 3.4cqw;
+  border-bottom: 0.42cqw dashed currentColor;
+  opacity: 0.48;
+  transform: translateY(-0.35cqw);
+}
+
+.effect-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.55cqw;
+}
+
+.effect-line {
+  margin: 0;
+  font-size: 3.35cqw;
+  line-height: 1.32;
+}
+
+.ironwood-card[data-faction="ironclad"] .effect-line {
+  color: #18232d;
+}
+
+.ironwood-card[data-faction="woodwalker"] .effect-line {
+  color: #26160b;
+}
+
+.effect-keyword {
+  font-weight: 700;
+  margin-right: 1.1cqw;
+}
+
+.effect-text.is-placeholder {
+  font-style: italic;
+  opacity: 0.72;
+}
+
+/* Rotated Serial Code in bottom-right of effect box (matches IC37 / WW14) */
+.card-serial {
+  position: absolute;
+  z-index: 3;
+  right: 5.9%;
+  bottom: 2.9%;
+  font-family: "Oswald", Arial Narrow, sans-serif;
+  font-weight: 600;
+  font-size: 2.45cqw;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  pointer-events: none;
+  opacity: 0.76;
+}
+
+.ironwood-card[data-faction="ironclad"] .card-serial {
+  color: #27323d;
+}
+
+.ironwood-card[data-faction="woodwalker"] .card-serial {
+  color: #362214;
+}
+
+/* ---------- Scratch-Off Layer ---------- */
+
+.scratch-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  border-radius: inherit;
+  touch-action: none;
+  cursor: crosshair;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-wrap.is-revealed .scratch-canvas {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.scratch-hint {
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.2cqw;
+  pointer-events: none;
+  text-align: center;
+  padding: 6cqw;
+  transition: opacity 0.32s ease;
+}
+
+.card-wrap.has-started .scratch-hint,
+.card-wrap.is-revealed .scratch-hint {
+  opacity: 0;
+}
+
+.scratch-hint-icon {
+  font-size: 6cqw;
+  color: rgba(215, 232, 255, 0.92);
+  text-shadow: 0 2px 12px rgba(4, 16, 66, 0.65);
+  animation: pulse-soft 2.4s ease-in-out infinite;
+}
+
+.scratch-hint-text {
+  font-family: "Oswald", sans-serif;
+  font-weight: 600;
+  font-size: 4.1cqw;
+  letter-spacing: 0.22em;
+  color: rgba(235, 245, 255, 0.94);
+  text-shadow: 0 2px 10px rgba(3, 14, 58, 0.7);
+}
+
+@keyframes pulse-soft {
+  0%, 100% { transform: scale(1); opacity: 0.86; }
+  50%      { transform: scale(1.1); opacity: 1; }
+}
+
+/* Tiny sapphire shimmer flecks when scratching */
+.scratch-fleck {
+  position: absolute;
+  z-index: 12;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  pointer-events: none;
+  background: radial-gradient(circle, #9cc4ff 0%, #2a6bff 75%);
+  box-shadow: 0 0 6px rgba(130, 185, 255, 0.7);
+  animation: fleck-fall 0.48s ease-out forwards;
+}
+
+@keyframes fleck-fall {
+  0%   { opacity: 0.95; transform: translate(0, 0) rotate(0deg) scale(1); }
+  100% { opacity: 0; transform: translate(var(--dx, 8px), var(--dy, 22px)) rotate(110deg) scale(0.3); }
+}
+
+/* Subtle "Scratch again" button shown after reveal */
+.reset-btn {
+  position: relative;
+  z-index: 2;
+  appearance: none;
+  border: 1px solid rgba(168, 204, 255, 0.28);
+  background: rgba(8, 32, 118, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: rgba(224, 238, 255, 0.84);
+  font-family: "Merriweather", Georgia, serif;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  padding: 7px 15px;
+  border-radius: 999px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(4px);
+  transition: opacity 0.45s ease 0.25s, transform 0.45s ease 0.25s, background-color 0.2s ease;
+}
+
+.stage.is-revealed .reset-btn {
+  opacity: 0.72;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.stage.is-revealed .reset-btn:hover,
+.stage.is-revealed .reset-btn:focus-visible {
+  opacity: 1;
+  background: rgba(18, 62, 184, 0.75);
+  outline: none;
+}
+
+/* ---------- Preview Vault Hub (index.html) ---------- */
+
+body.hub-page {
+  overflow-y: auto;
+}
+
+.hub {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 40px 20px 56px;
+}
+
+.hub-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.hub-eyebrow {
+  margin: 0 0 8px;
+  font-family: "Oswald", sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(176, 211, 255, 0.85);
+}
+
+.hub-title {
+  margin: 0 0 10px;
+  font-size: clamp(26px, 5vw, 34px);
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.hub-sub {
+  margin: 0;
+  font-size: 14px;
+  color: rgba(215, 232, 255, 0.82);
+}
+
+.hub-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 14px;
+}
+
+.hub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border-radius: 14px;
+  text-decoration: none;
+  color: #f4f8ff;
+  background: rgba(7, 27, 102, 0.56);
+  border: 1px solid rgba(154, 198, 255, 0.26);
+  box-shadow: 0 12px 28px rgba(3, 12, 48, 0.35);
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.hub-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(190, 220, 255, 0.58);
+  background: rgba(15, 50, 158, 0.68);
+}
+
+.hub-code {
+  font-family: "Oswald", sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: rgba(162, 203, 255, 0.85);
+}
+
+.hub-name {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.hub-meta {
+  font-size: 11.5px;
+  color: rgba(206, 226, 255, 0.72);
+}

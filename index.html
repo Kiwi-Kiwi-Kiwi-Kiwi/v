@@ -1,33 +1,47 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#14151c">
-  <title>Stop being nosy</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { height: 100%; }
-    body {
-      min-height: 100dvh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      background: radial-gradient(circle at 50% 35%, #222431 0%, #14151c 75%);
-      color: #f4f3ef;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      text-align: center;
-    }
-    h1 {
-      font-size: clamp(2rem, 8vw, 3.25rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-    }
-  </style>
+  <meta name="theme-color" content="#09278a">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b33b5'/%3E%3Cpath d='M16 5l9 11-9 11-9-11z' fill='%23eef4ff'/%3E%3C/svg%3E">
+  <title>Vanshi Capsule Vault — Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Oswald:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app.css">
 </head>
-<body>
-  <h1>Stop being nosy</h1>
+<body class="hub-page">
+  <!-- Note: When publishing live, replace or lock this root page if you only want individual QR links active. -->
+  <main class="hub">
+    <header class="hub-header">
+      <p class="hub-eyebrow">Wave 1 · 8 Special Cards</p>
+      <h1 class="hub-title">Vanshi’s Capsule Vault</h1>
+      <p class="hub-sub">Tap any card below to preview the blue scratch-off reveal.</p>
+    </header>
+    <div id="hub-grid" class="hub-grid"></div>
+  </main>
+  <script src="prizes.js"></script>
+  <script>
+    (function () {
+      const grid = document.getElementById("hub-grid");
+      const prizes = window.VANSHI_PRIZES || {};
+      Object.keys(prizes).sort((a, b) => Number(a) - Number(b)).forEach((id) => {
+        const p = prizes[id];
+        const a = document.createElement("a");
+        a.className = "hub-card";
+        a.href = "./" + id + "/";
+        a.dataset.faction = p.faction;
+        a.innerHTML =
+          '<span class="hub-code">' + p.code + '</span>' +
+          '<span class="hub-name">' + p.title + '</span>' +
+          '<span class="hub-meta">' +
+            (p.faction === "ironclad" ? "Ironclad Style" : "Woodwalker Style") +
+            (p.themeSlot ? " · Theme Slot" : "") +
+          '</span>';
+        grid.appendChild(a);
+      });
+    })();
+  </script>
 </body>
 </html>
