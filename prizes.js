@@ -28,7 +28,7 @@ window.VANSHI_PRIZES = {
     code: "VC01",
     faction: "woodwalker",
     title: "Love Letter",
-    art: "../art/01.jpg",
+    art: "../art/01.jpg?v=2",
     stats: { damage: "–", defense: "–", dominance: "–" },
     themeSlot: null,
     effects: [
@@ -40,7 +40,7 @@ window.VANSHI_PRIZES = {
     code: "VC02",
     faction: "ironclad",
     title: "Jazz Night",
-    art: "../art/02.jpg",
+    art: "../art/02.jpg?v=2",
     stats: { damage: "–", defense: "–", dominance: "–" },
     themeSlot: null,
     effects: [
@@ -52,7 +52,7 @@ window.VANSHI_PRIZES = {
     code: "VC03",
     faction: "woodwalker",
     title: "Movie Marathon",
-    art: "../art/03.jpg",
+    art: "../art/03.jpg?v=2",
     stats: { damage: "–", defense: "–", dominance: "–" },
     themeSlot: { label: "Theme / Lineup", value: "" },
     effects: [
@@ -64,7 +64,7 @@ window.VANSHI_PRIZES = {
     code: "VC04",
     faction: "woodwalker",
     title: "Big Tesco & Picnic",
-    art: "../art/04.jpg",
+    art: "../art/04.jpg?v=2",
     stats: { damage: "–", defense: "–", dominance: "–" },
     themeSlot: null,
     effects: [
@@ -76,7 +76,7 @@ window.VANSHI_PRIZES = {
     code: "VC05",
     faction: "ironclad",
     title: "Sunset Car Ride",
-    art: "../art/05.jpg",
+    art: "../art/05.jpg?v=2",
     stats: { damage: "–", defense: "–", dominance: "–" },
     themeSlot: null,
     effects: [
@@ -88,7 +88,7 @@ window.VANSHI_PRIZES = {
     code: "VC06",
     faction: "woodwalker",
     title: "Breakfast Date",
-    art: "../art/06.jpg",
+    art: "../art/06.jpg?v=2",
     stats: { damage: "–", defense: "–", dominance: "–" },
     themeSlot: null,
     effects: [
@@ -100,7 +100,7 @@ window.VANSHI_PRIZES = {
     code: "VC07",
     faction: "ironclad",
     title: "Cinema",
-    art: "../art/07.jpg",
+    art: "../art/07.jpg?v=2",
     stats: { damage: "–", defense: "–", dominance: "–" },
     themeSlot: { label: "Film / Theme", value: "" },
     effects: [
@@ -112,7 +112,7 @@ window.VANSHI_PRIZES = {
     code: "VC08",
     faction: "ironclad",
     title: "Theatre",
-    art: "../art/08.jpg",
+    art: "../art/08.jpg?v=2",
     stats: { damage: "–", defense: "–", dominance: "–" },
     themeSlot: { label: "Show / Theme", value: "" },
     effects: [
