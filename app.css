@@ -61,9 +61,9 @@ body.card-page {
   position: relative;
   z-index: 1;
   aspect-ratio: 5 / 7;
-  width: min(88vw, 372px, calc((100dvh - 88px) * 5 / 7));
+  width: min(88vw, 376px, calc((100dvh - 88px) * 5 / 7));
   container-type: inline-size;
-  border-radius: 4.4cqw;
+  border-radius: 12px;
   overflow: hidden;
   background-color: #072182;
   box-shadow:
@@ -247,31 +247,43 @@ body.card-page {
   text-shadow: 0 1px 1.5px rgba(28, 14, 6, 0.75);
 }
 
-/* Lower Effect Box */
+/* Lower Effect Box (adapts height seamlessly via data-box="standard" | "tall") */
 .card-effects-box {
   position: absolute;
   z-index: 3;
   left: 8.6%;
   right: 11.4%;
-  top: 76.2%;
-  bottom: 2.8%;
-  padding-top: 3.4cqw;
+  top: 71.2%;
+  bottom: 2.4%;
+  padding-top: 2.6cqw;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  gap: 2.4cqw;
+  gap: 1.25cqw;
   overflow: hidden;
   pointer-events: none;
+}
+
+.ironwood-card[data-box="tall"] .card-effects-box {
+  top: 60.6%;
+  bottom: 2.4%;
+  padding-top: 2.6cqw;
+  gap: 1.15cqw;
 }
 
 .effect-theme-slot {
   display: flex;
   align-items: center;
-  gap: 1.8cqw;
-  padding: 1.45cqw 2.4cqw;
-  border-radius: 1.2cqw;
-  font-size: 3.1cqw;
+  gap: 1.5cqw;
+  padding: 0.9cqw 1.9cqw;
+  border-radius: 1.0cqw;
+  font-size: 2.65cqw;
   line-height: 1.2;
+}
+
+.ironwood-card[data-box="tall"] .effect-theme-slot {
+  padding: 0.8cqw 1.75cqw;
+  font-size: 2.48cqw;
 }
 
 .ironwood-card[data-faction="ironclad"] .effect-theme-slot {
@@ -301,22 +313,31 @@ body.card-page {
 
 .theme-blank {
   flex: 1;
-  height: 3.4cqw;
-  border-bottom: 0.42cqw dashed currentColor;
+  height: 3.1cqw;
+  border-bottom: 0.4cqw dashed currentColor;
   opacity: 0.48;
-  transform: translateY(-0.35cqw);
+  transform: translateY(-0.3cqw);
 }
 
 .effect-list {
   display: flex;
   flex-direction: column;
-  gap: 1.55cqw;
+  gap: 1.15cqw;
+}
+
+.ironwood-card[data-box="tall"] .effect-list {
+  gap: 1.05cqw;
 }
 
 .effect-line {
   margin: 0;
-  font-size: 3.35cqw;
-  line-height: 1.32;
+  font-size: 2.72cqw;
+  line-height: 1.27;
+}
+
+.ironwood-card[data-box="tall"] .effect-line {
+  font-size: 2.55cqw;
+  line-height: 1.24;
 }
 
 .ironwood-card[data-faction="ironclad"] .effect-line {
@@ -327,14 +348,29 @@ body.card-page {
   color: #26160b;
 }
 
-.effect-keyword {
+.effect-keyword,
+.effect-text strong {
   font-weight: 700;
-  margin-right: 1.1cqw;
+}
+
+.effect-keyword {
+  margin-right: 0.9cqw;
 }
 
 .effect-text.is-placeholder {
   font-style: italic;
   opacity: 0.72;
+}
+
+/* Inline Spend-Currency Icon (Constantine) */
+.currency-icon {
+  display: inline-block;
+  width: 4.15cqw;
+  height: 4.15cqw;
+  vertical-align: -0.9cqw;
+  margin: 0 0.45cqw;
+  object-fit: contain;
+  filter: drop-shadow(0 0.5px 0.7px rgba(0, 0, 0, 0.25));
 }
 
 /* Rotated Serial Code in bottom-right of effect box (matches IC37 / WW14) */
